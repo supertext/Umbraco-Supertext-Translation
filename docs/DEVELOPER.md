@@ -111,17 +111,17 @@ The stand-in (`Tests/Docs/stand-in.mjs`) accepts only the codes of Supertext's l
 
 ## Supertext Plugin Health
 
-Version reports to the Supertext Commando Center, the API key check result and the ping answer come from **Supertext Plugin Health** ([Commando-Center-Supertext-Translation → `plugin-health/`](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health), MIT), a dependency-free library; the package passes it the SDK's key check (`KeyChecker.FromDelegates` around `CheckApiKeyAsync` and `ApiKeyCheck.FingerprintOf`, in `SupertextReporting.Reporter`) and `SdkInfo.Version`.
+Version reports to the Supertext Commando Center, the API key check result and the ping answer come from **Supertext Plugin Health** ([PluginHealth-Supertext-Translation → `plugin-health/`](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health), MIT), a dependency-free library; the package passes it the SDK's key check (`KeyChecker.FromDelegates` around `CheckApiKeyAsync` and `ApiKeyCheck.FingerprintOf`, in `SupertextReporting.Reporter`) and `SdkInfo.Version`.
 
 **Bundled copy:** its sources live in `lib/supertext-plugin-health/` (`src/*.cs`, `LICENSE`, `COMMIT`, `VERSION` with the Plugin Health version, a short README), with the namespace changed from `Supertext.PluginHealth` to `Supertext.Umbraco.Translation.PluginHealth`, compiled into `Supertext.Umbraco.Translation.dll` like the SDK copy (`<Compile Include="../../lib/supertext-plugin-health/src/**/*.cs">` in the `.csproj`).
 
 - Update it with `scripts/vendor-plugin-health.sh <tag>` (e.g. `plugin-health-v0.4.0`; default `main`; `PLUGIN_HEALTH_DIR=<clone>` uses a local clone of the Commando Center repository), run the tests, and commit with a CHANGELOG entry.
-- Never edit the copy: fix it in Commando-Center-Supertext-Translation/plugin-health, then re-run the script.
+- Never edit the copy: fix it in PluginHealth-Supertext-Translation/plugin-health, then re-run the script.
 - Its `ReporterState` JSON is the one the SDK 0.2 reporter stored, so sites that update keep their state and send no new `installed` report.
 
 ## Version reports and the API key check
 
-The package implements the Commando Center's *Report protocol* (Commando-Center-Supertext-Translation → `docs/DEVELOPER.md`) with Supertext Plugin Health's `InstallationReporter`, `PingResponse` and `Reporting.ReportsEnabled` and the SDK's `CheckApiKeyAsync` as key check; `Services/SupertextReporting.cs` only supplies what Umbraco knows and stores the state.
+The package implements the Commando Center's *Report protocol* (PluginHealth-Supertext-Translation → `docs/DEVELOPER.md`) with Supertext Plugin Health's `InstallationReporter`, `PingResponse` and `Reporting.ReportsEnabled` and the SDK's `CheckApiKeyAsync` as key check; `Services/SupertextReporting.cs` only supplies what Umbraco knows and stores the state.
 
 - **Reporter options:** plugin `Umbraco-Supertext-Translation` (the GitHub repository name) with `SupertextClientFactory.PackageVersion`; system `Umbraco` with `IUmbracoVersion.SemanticVersion` (without build); runtime from Plugin Health's default, `sdk_version` = the bundled SDK's `SdkInfo.Version`; site URL = `WebRouting:UmbracoApplicationUrl`, else the request's scheme, host and path base; callback = `<site URL>/umbraco/supertext/ping`; the client options (endpoint, User-Agent, the named `HttpClient`) for the SDK's key check; reports go over the same named `HttpClient`. `SUPERTEXT_REPORT_URL` overrides the center's URL (tests, local demo).
 - **When:** settings live in appsettings.json / the environment, so there is no "settings saved" (and no `afterSettingsSaved`). `OnRequest` runs on every back-office endpoint of the package (`status`, `languages`, `translate`, `settings`): it checks the key only when its fingerprint changed and reports only what changed (`installed`, `upgraded`, `api_key_check`). `AuthenticationFailed` runs when a translation got 401/403 (instead of `OnRequest`). `TestConnection` runs on the dashboard's *Check API key* and returns the check. There is no `check` CLI command.

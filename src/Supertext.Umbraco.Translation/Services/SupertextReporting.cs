@@ -43,7 +43,7 @@ public enum ReportAction
 }
 
 /// <summary>
-/// The package's side of the Supertext Commando Center (Commando-Center-Supertext-Translation → docs/DEVELOPER.md →
+/// The package's side of the Supertext Commando Center (PluginHealth-Supertext-Translation → docs/DEVELOPER.md →
 /// Report protocol): version reports, the automatic API key check and the callback ping. The protocol is Supertext Plugin
 /// Health's (<see cref="InstallationReporter"/>, <see cref="PingResponse"/>, bundled in lib/supertext-plugin-health) with
 /// the SDK's <see cref="SupertextClient.CheckApiKeyAsync"/> as key check; this class gives it what Umbraco knows (site
