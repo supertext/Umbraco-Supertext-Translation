@@ -16,14 +16,22 @@ For administrators setting up the package on an Umbraco site.
 
 ## 1. Add the package
 
-The package is not on NuGet yet. Build it from the repository and add it from a local folder (it contains the [Supertext SDK](https://github.com/Supertext/Supertext-API-SDK-Guide) it uses; there is nothing else to install):
+The package is on NuGet: [Supertext.Umbraco.Translation](https://www.nuget.org/packages/Supertext.Umbraco.Translation). In your Umbraco project:
+
+```bash
+dotnet add package Supertext.Umbraco.Translation
+```
+
+NuGet also installs the [Supertext SDK](https://www.nuget.org/packages/Supertext.Sdk) it uses; there is nothing else to install.
+
+To try an unreleased version, build the package from the repository and add it from a local folder:
 
 ```bash
 git clone https://github.com/Supertext/Umbraco-Supertext-Translation
 dotnet pack Umbraco-Supertext-Translation/src/Supertext.Umbraco.Translation -c Release -o ./packages
 # in your Umbraco project:
 dotnet nuget add source /path/to/packages --name supertext-local
-dotnet add package Supertext.Umbraco.Translation --version 0.1.0
+dotnet add package Supertext.Umbraco.Translation
 ```
 
 (Or reference `src/Supertext.Umbraco.Translation/Supertext.Umbraco.Translation.csproj` from your solution.)

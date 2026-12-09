@@ -2,11 +2,11 @@
 
 Translate Umbraco pages into other languages with **Supertext AI**. Click **Translate with Supertext**, choose the languages, and Supertext translates the page name, text, rich text and the text inside block lists and block grids. The language versions are saved as drafts for you to review and publish.
 
-![Demo: an English page in Umbraco, Translate with Supertext into German, the waiting state, the German draft ready to review and publish](docs/images/demo.gif)
+![Demo: an English page in Umbraco, Translate with Supertext into German, the waiting state, the German draft ready to review and publish](https://raw.githubusercontent.com/Supertext/Umbraco-Supertext-Translation/main/docs/images/demo.gif)
 
 Works with Umbraco 17 LTS and 18, .NET 10.
 
-![The Translate with Supertext dialog in the Umbraco backoffice](docs/images/translate-dialog.png)
+![The Translate with Supertext dialog in the Umbraco backoffice](https://raw.githubusercontent.com/Supertext/Umbraco-Supertext-Translation/main/docs/images/translate-dialog.png)
 
 ## How it works
 
@@ -30,19 +30,19 @@ Besides translating with Supertext AI, you can export a document with its blocks
 - **Import:** the file says what it was exported from and for which language. The translations are written with the same rules as a Supertext AI translation, and a summary shows what was imported and what was skipped: source changed since the export (import those anyway with *Also import texts whose source changed since the export*), not translated, formatting changed, not in the file.
 - **Safe:** files over 10 MB, files from another system and translations that add markup the source doesn't have are refused; uploaded files aren't stored.
 
-Details: [user guide](docs/USER_GUIDE.md#export-for-translation-and-import-a-translated-file).
+Details: [user guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/USER_GUIDE.md#export-for-translation-and-import-a-translated-file).
 
 ## Documentation
 
 | Guide | For |
 | --- | --- |
-| [Installation guide](docs/INSTALLATION.md) | Administrators: requirements, install, API key, languages, settings, troubleshooting |
-| [User guide](docs/USER_GUIDE.md) | Editors: translating, reviewing, publishing, what gets translated |
-| [Developer guide](docs/DEVELOPER.md) | Architecture, API protocol, local setup, tests, screenshots, demo deployment |
+| [Installation guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/INSTALLATION.md) | Administrators: requirements, install, API key, languages, settings, troubleshooting |
+| [User guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/USER_GUIDE.md) | Editors: translating, reviewing, publishing, what gets translated |
+| [Developer guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/DEVELOPER.md) | Architecture, API protocol, local setup, tests, screenshots, demo deployment |
 
 You need a Supertext account and API key: no account yet? [Create one at supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role).
 
-Quick start (not on NuGet yet — build the package first, see the installation guide):
+Quick start: the package is on NuGet as [Supertext.Umbraco.Translation](https://www.nuget.org/packages/Supertext.Umbraco.Translation).
 
 ```bash
 dotnet add package Supertext.Umbraco.Translation
@@ -51,11 +51,11 @@ export SUPERTEXT_API_KEY=...        # or "Supertext": { "ApiKey": "..." } in app
 
 ## Demo
 
-`demo/` builds a container with Umbraco 18, the Clean starter kit in English, German, French and Italian (Switzerland), and this package. It's deployed to Railway on every push to `main` — details in the [developer guide](docs/DEVELOPER.md#demo-railway).
+`demo/` builds a container with Umbraco 18, the Clean starter kit in English, German, French and Italian (Switzerland), and this package. It's deployed to Railway on every push to `main` — details in the [developer guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/DEVELOPER.md#demo-railway).
 
 ## Roadmap
 
-See the [developer guide](docs/DEVELOPER.md#known-limitations--roadmap) and [CHANGELOG](CHANGELOG.md).
+See the [developer guide](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/docs/DEVELOPER.md#known-limitations--roadmap) and [CHANGELOG](https://github.com/Supertext/Umbraco-Supertext-Translation/blob/main/CHANGELOG.md).
 
 <!-- supertext-plugins:start (shared list, keep identical in every Supertext plugin repo) -->
 ## Supertext plugins for other systems

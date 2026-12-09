@@ -5,12 +5,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Supertext.Umbraco.Translation</RootNamespace>
     <PackageId>Supertext.Umbraco.Translation</PackageId>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Title>Supertext Translation for Umbraco</Title>
     <Description>Translate Umbraco documents into other languages with Supertext AI, from a "Translate with Supertext" action in the backoffice.</Description>
     <Authors>Supertext AG</Authors>
     <PackageTags>umbraco;umbraco-marketplace;translation;supertext</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Company>Supertext AG</Company>
+    <PackageProjectUrl>https://github.com/Supertext/Umbraco-Supertext-Translation</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <RepositoryUrl>https://github.com/Supertext/Umbraco-Supertext-Translation</RepositoryUrl>
     <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
     <AddRazorSupportForMvc>false</AddRazorSupportForMvc>
@@ -28,4 +33,23 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Supertext.Umbraco.Translation.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The Supertext logo, same icon as the Supertext SDK and the Kentico package on NuGet. -->
+    <None Include="icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <!-- The package README is the repository README without the shared list of all Supertext plugins (from the
+       supertext-plugins:start marker on): nuget.org shows only what this package does, how to install it and the guides. -->
+  <Target Name="SupertextPackageReadme" BeforeTargets="GenerateNuspec;_GetPackageFiles">
+    <PropertyGroup>
+      <_SupertextReadme>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../README.md'))</_SupertextReadme>
+      <_SupertextReadmeEnd>$(_SupertextReadme.IndexOf('&lt;!-- supertext-plugins:start'))</_SupertextReadmeEnd>
+      <_SupertextReadme Condition="'$(_SupertextReadmeEnd)' != '-1'">$(_SupertextReadme.Substring(0, $(_SupertextReadmeEnd)).TrimEnd())</_SupertextReadme>
+      <_SupertextReadmePath>$(IntermediateOutputPath)package/README.md</_SupertextReadmePath>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_SupertextReadmePath)" Lines="$(_SupertextReadme)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(_SupertextReadmePath)" Pack="true" PackagePath="/" />
+    </ItemGroup>
+  </Target>
 </Project>

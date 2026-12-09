@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 1.2.0 — 2026-12-09
+
+- Added: the package is on NuGet: [Supertext.Umbraco.Translation](https://www.nuget.org/packages/Supertext.Umbraco.Translation). Install it with `dotnet add package Supertext.Umbraco.Translation`; building it from the repository is no longer needed. Each release is published there automatically. The package shows the Supertext logo as its icon, and its page on nuget.org shows this plugin's README without the list of all Supertext plugins.
 - Changed: the Supertext SDK is now the NuGet package [Supertext.Sdk](https://www.nuget.org/packages/Supertext.Sdk) 0.8.3 (was 0.7.0), a dependency of this package, instead of a copy compiled into it. Nothing changes for editors.
 - Changed: the demo runs Umbraco 18.3.3 (was 18.3.2); CI tests Umbraco 17.8.3 and 18.3.3.
 
