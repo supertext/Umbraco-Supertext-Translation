@@ -1,12 +1,12 @@
 using System.Reflection;
 using Microsoft.Extensions.Options;
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk.V1;
 using Supertext.Umbraco.Translation.Configuration;
 
 namespace Supertext.Umbraco.Translation.Api;
 
 /// <summary>
-/// Creates the bundled Supertext SDK client (<see cref="SupertextClient"/>, namespace <c>Supertext.Umbraco.Translation.Sdk.V1</c>)
+/// Creates the Supertext SDK client (<see cref="SupertextClient"/>, namespace <c>Supertext.Sdk.V1</c>)
 /// from the current options. The SDK handles the protocol: authentication header, multipart upload,
 /// 429 retries, polling, download, delete and HTML packing. Languages with <i>Translation review</i> on get a
 /// client for Supertext's review service (<see cref="Create(bool)"/>): same key, timeouts, HttpClient and User-Agent.

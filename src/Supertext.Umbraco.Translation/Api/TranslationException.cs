@@ -1,4 +1,4 @@
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk.V1;
 
 namespace Supertext.Umbraco.Translation.Api;
 

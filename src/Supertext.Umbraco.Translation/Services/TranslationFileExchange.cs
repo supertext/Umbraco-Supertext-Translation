@@ -1,7 +1,7 @@
 using System.Text;
 using Supertext.Umbraco.Translation.Api;
-using Supertext.Umbraco.Translation.Sdk.Files;
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk.Files;
+using Supertext.Sdk.V1;
 
 namespace Supertext.Umbraco.Translation.Services;
 

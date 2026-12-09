@@ -189,11 +189,11 @@ public static class LanguageForm
             string? code = null;
             if (!string.IsNullOrWhiteSpace(row.Code))
             {
-                code = Sdk.V1.Languages.MatchTarget(row.Code) ?? throw new ArgumentException($"Supertext offers no target language {row.Code}.");
+                code = Supertext.Sdk.V1.Languages.MatchTarget(row.Code) ?? throw new ArgumentException($"Supertext offers no target language {row.Code}.");
             }
             var politeness = LanguageSettings.Normalize(row.Politeness);
-            var effective = code ?? Sdk.V1.Languages.SuggestTarget(culture);
-            if (politeness == "default" || effective is null || Sdk.V1.Languages.SupportsPoliteness(effective) != true)
+            var effective = code ?? Supertext.Sdk.V1.Languages.SuggestTarget(culture);
+            if (politeness == "default" || effective is null || Supertext.Sdk.V1.Languages.SupportsPoliteness(effective) != true)
             {
                 politeness = "default";
             }

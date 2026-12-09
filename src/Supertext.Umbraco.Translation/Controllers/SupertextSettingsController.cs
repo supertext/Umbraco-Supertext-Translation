@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 using Supertext.Umbraco.Translation.Api;
 using Supertext.Umbraco.Translation.Configuration;
 using Supertext.Umbraco.Translation.PluginHealth;
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk.V1;
 using Supertext.Umbraco.Translation.Services;
 using Umbraco.Cms.Api.Management.Controllers;
 using Umbraco.Cms.Api.Management.Routing;
@@ -96,7 +96,7 @@ public sealed partial class SupertextSettingsController(
             version,
             ReleaseVersion().IsMatch(version) ? ReleasesUrl + version : null,
             reporting.Installation.UmbracoVersion,
-            Sdk.SdkInfo.Version,
+            Supertext.Sdk.SdkInfo.Version,
             clients.HasApiKey,
             clients.Endpoint,
             clients.ReviewEndpoint,

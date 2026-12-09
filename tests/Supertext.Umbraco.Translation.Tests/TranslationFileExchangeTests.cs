@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using Supertext.Umbraco.Translation.Api;
 using Supertext.Umbraco.Translation.Configuration;
-using Supertext.Umbraco.Translation.Sdk.Files;
+using Supertext.Sdk.Files;
 using Supertext.Umbraco.Translation.Services;
 using Xunit;
 
