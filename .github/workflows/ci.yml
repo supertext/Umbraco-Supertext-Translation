@@ -44,9 +44,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - umbraco: '17.8.2'
+          - umbraco: '17.8.3'
             clean: '7.0.8'
-          - umbraco: '18.3.2'
+          - umbraco: '18.3.3'
             clean: '8.0.2'
     env:
       UMBRACO_VERSION: ${{ matrix.umbraco }}

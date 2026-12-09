@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Changed: the Supertext SDK is now the NuGet package [Supertext.Sdk](https://www.nuget.org/packages/Supertext.Sdk) 0.8.3 (was 0.7.0), a dependency of this package, instead of a copy compiled into it. Nothing changes for editors.
+- Changed: the demo runs Umbraco 18.3.3 (was 18.3.2); CI tests Umbraco 17.8.3 and 18.3.3.
 
 ## 1.1.0 — 2026-11-26
 
