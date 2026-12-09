@@ -1,5 +1,5 @@
 using Supertext.Umbraco.Translation.Configuration;
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk.V1;
 using Supertext.Umbraco.Translation.Services;
 using Xunit;
 

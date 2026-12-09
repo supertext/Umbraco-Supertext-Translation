@@ -5,8 +5,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Supertext.Umbraco.Translation.Api;
 using Supertext.Umbraco.Translation.Configuration;
 using Supertext.Umbraco.Translation.PluginHealth;
-using Supertext.Umbraco.Translation.Sdk;
-using Supertext.Umbraco.Translation.Sdk.V1;
+using Supertext.Sdk;
+using Supertext.Sdk.V1;
 using Supertext.Umbraco.Translation.Services;
 using Xunit;
 

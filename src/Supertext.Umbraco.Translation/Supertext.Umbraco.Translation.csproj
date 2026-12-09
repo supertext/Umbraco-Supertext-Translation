@@ -18,10 +18,10 @@
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.8.2, 19.0.0)" />
     <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.8.2, 19.0.0)" />
+    <!-- The Supertext SDK from NuGet (https://www.nuget.org/packages/Supertext.Sdk), namespaces Supertext.Sdk, .V1 and .Files. -->
+    <PackageReference Include="Supertext.Sdk" Version="0.8.3" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The Supertext SDK, bundled (namespace Supertext.Umbraco.Translation.Sdk): see lib/supertext-sdk/README.md -->
-    <Compile Include="../../lib/supertext-sdk/src/**/*.cs" Link="Sdk/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Supertext Plugin Health, bundled (namespace Supertext.Umbraco.Translation.PluginHealth): see lib/supertext-plugin-health/README.md -->
     <Compile Include="../../lib/supertext-plugin-health/src/**/*.cs" Link="PluginHealth/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

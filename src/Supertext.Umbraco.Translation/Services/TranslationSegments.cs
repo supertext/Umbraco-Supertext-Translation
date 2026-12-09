@@ -1,6 +1,6 @@
 using System.Globalization;
-using Supertext.Umbraco.Translation.Sdk.Files;
-using Segment = Supertext.Umbraco.Translation.Sdk.V1.Segment;
+using Supertext.Sdk.Files;
+using Segment = Supertext.Sdk.V1.Segment;
 
 namespace Supertext.Umbraco.Translation.Services;
 
