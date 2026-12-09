@@ -1,5 +1,7 @@
 # Supertext Translation for Umbraco
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17915/badge)](https://www.bestpractices.dev/projects/17915)
+
 Translate Umbraco pages into other languages with **Supertext AI**. Click **Translate with Supertext**, choose the languages, and Supertext translates the page name, text, rich text and the text inside block lists and block grids. The language versions are saved as drafts for you to review and publish.
 
 ![Demo: an English page in Umbraco, Translate with Supertext into German, the waiting state, the German draft ready to review and publish](https://raw.githubusercontent.com/Supertext/Umbraco-Supertext-Translation/main/docs/images/demo.gif)
@@ -125,6 +127,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=umbraco): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
