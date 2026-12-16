@@ -33,7 +33,7 @@ jobs:
         run: sh -n demo/entrypoint.sh
 
   # The package as published (built against the lowest supported Umbraco) in a fresh demo on
-  # Umbraco 17 LTS and on Umbraco 18: Tests/Docs/screenshots.mjs translates and publishes pages
+  # Umbraco 17 LTS, 18 and 19 (on .NET 11): Tests/Docs/screenshots.mjs translates and publishes pages
   # through the real backoffice against the stand-in API. Members Umbraco 18 moved only fail at
   # run time (MissingMethodException), so building is not enough. See docs/DEVELOPER.md -> Tests.
   runtime:
@@ -44,10 +44,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - umbraco: '17.8.3'
+          - umbraco: '17.9.0'
             clean: '7.0.8'
-          - umbraco: '18.3.3'
+          - umbraco: '18.4.0'
             clean: '8.0.2'
+          # Clean for Umbraco 19 is still a release candidate (December 2026)
+          - umbraco: '19.0.0'
+            clean: '19.0.0-rc04'
     env:
       UMBRACO_VERSION: ${{ matrix.umbraco }}
       CLEAN_VERSION: ${{ matrix.clean }}
@@ -57,7 +60,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            10.0.x
+            11.0.x
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
@@ -83,7 +88,7 @@ jobs:
           Umbraco__CMS__Global__UseHttps=false \
           SUPERTEXT_API_KEY=test SUPERTEXT_API_ENDPOINT=http://127.0.0.1:8765/v1/ \
           SUPERTEXT_REPORT_URL=http://127.0.0.1:8765/report \
-            nohup dotnet run --no-build -c Release --urls http://127.0.0.1:8095 > "$RUNNER_TEMP/demo.log" 2>&1 &
+            nohup dotnet run --no-build -c Release -p:UmbracoVersion="$UMBRACO_VERSION" --urls http://127.0.0.1:8095 > "$RUNNER_TEMP/demo.log" 2>&1 &
           for _ in $(seq 1 60); do
             if grep -qs 'setup complete' umbraco/Logs/*.json; then echo "Demo ready"; exit 0; fi
             sleep 5

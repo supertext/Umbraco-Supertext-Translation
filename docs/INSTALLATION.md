@@ -8,8 +8,8 @@ For administrators setting up the package on an Umbraco site.
 
 | | |
 | --- | --- |
-| Umbraco | 17 LTS (17.8.2 or later) and 18 (tested with 17.8 and 18.3) |
-| .NET | 10 |
+| Umbraco | 17 LTS (17.8.2 or later), 18 and 19 (tested with 17.9, 18.4 and 19.0) |
+| .NET | 10 (Umbraco 17 and 18) or 11 (Umbraco 19) |
 | Languages | At least two languages, and document types that **vary by culture** |
 | Supertext | An account with an API key — see [Set the API key](#2-set-the-api-key) |
 | Network | The web server must reach `https://api.supertext.com` over HTTPS (and, for [Translation review](#translation-review), Supertext's review service) |

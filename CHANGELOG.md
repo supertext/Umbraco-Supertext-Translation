@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added: support for Umbraco 19 (on .NET 11). The package is the same for Umbraco 17 LTS, 18 and 19; CI now translates and publishes through the backoffice on 17.9.0, 18.4.0 and 19.0.0.
+- Changed: the demo runs Umbraco 18.4.0 (was 18.3.3). It moves to Umbraco 19 when its starter kit (Clean) has a final release for it.
+
 ## 1.2.0 — 2026-12-09
 
 - Added: the package is on NuGet: [Supertext.Umbraco.Translation](https://www.nuget.org/packages/Supertext.Umbraco.Translation). Install it with `dotnet add package Supertext.Umbraco.Translation`; building it from the repository is no longer needed. Each release is published there automatically. The package shows the Supertext logo as its icon, and its page on nuget.org shows this plugin's README without the list of all Supertext plugins.

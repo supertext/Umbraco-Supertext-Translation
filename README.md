@@ -8,7 +8,7 @@ Translate Umbraco pages into other languages with **Supertext AI**. Click **Tran
 
 ![Demo: an English page in Umbraco, Translate with Supertext into German, the waiting state, the German draft ready to review and publish](https://raw.githubusercontent.com/Supertext/Umbraco-Supertext-Translation/main/docs/images/demo.gif)
 
-Works with Umbraco 17 LTS and 18, .NET 10.
+Works with Umbraco 17 LTS and 18 (.NET 10) and Umbraco 19 (.NET 11).
 
 ![The Translate with Supertext dialog in the Umbraco backoffice](https://raw.githubusercontent.com/Supertext/Umbraco-Supertext-Translation/main/docs/images/translate-dialog.png)
 

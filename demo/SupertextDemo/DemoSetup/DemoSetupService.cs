@@ -51,22 +51,40 @@ public sealed class DemoSetupService(
         }
         await Task.Delay(TimeSpan.FromSeconds(2), stoppingToken);
 
-        try
+        // Right after the installation Umbraco may still be rebuilding its caches, and SQLite then reports
+        // a locked database (seen with Umbraco 19). Every step only changes what is missing, so wait and run them again.
+        const int attempts = 6;
+        for (var attempt = 1; attempt <= attempts && !stoppingToken.IsCancellationRequested; attempt++)
         {
-            using var scope = services.CreateScope();
-            var sp = scope.ServiceProvider;
-            await EnsureLanguagesAsync(sp.GetRequiredService<ILanguageService>());
-            await EnsureCultureVariationAsync(sp.GetRequiredService<IContentTypeService>());
-            MoveSharedValuesToEnglish(sp.GetRequiredService<IContentService>());
-            await EnsureDomainsAsync(sp.GetRequiredService<IContentService>(), sp.GetRequiredService<IDomainService>());
-            await EnsureAccountsAsync(sp.GetRequiredService<IUserService>());
-            EnsureLanguageSettings(sp.GetRequiredService<Supertext.Umbraco.Translation.Services.ILanguageSettingsStore>());
-            logger.LogInformation("[demo] setup complete");
+            try
+            {
+                await SetUpAsync();
+                logger.LogInformation("[demo] setup complete");
+                return;
+            }
+            catch (Exception e) when (attempt < attempts)
+            {
+                logger.LogInformation("[demo] setup interrupted ({Message}), trying again", e.Message);
+                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "[demo] setup failed");
+                return;
+            }
         }
-        catch (Exception e)
-        {
-            logger.LogError(e, "[demo] setup failed");
-        }
+    }
+
+    private async Task SetUpAsync()
+    {
+        using var scope = services.CreateScope();
+        var sp = scope.ServiceProvider;
+        await EnsureLanguagesAsync(sp.GetRequiredService<ILanguageService>());
+        await EnsureCultureVariationAsync(sp.GetRequiredService<IContentTypeService>());
+        MoveSharedValuesToEnglish(sp.GetRequiredService<IContentService>());
+        await EnsureDomainsAsync(sp.GetRequiredService<IContentService>(), sp.GetRequiredService<IDomainService>());
+        await EnsureAccountsAsync(sp.GetRequiredService<IUserService>());
+        EnsureLanguageSettings(sp.GetRequiredService<Supertext.Umbraco.Translation.Services.ILanguageSettingsStore>());
     }
 
     private async Task EnsureLanguagesAsync(ILanguageService languageService)
@@ -241,11 +259,21 @@ public sealed class DemoSetupService(
             logger.LogWarning("[demo] WARNING: {Prefix} account not created: {Status}", prefix, created.Status);
             return;
         }
-        var changed = await userService.ChangePasswordAsync(Constants.Security.SuperUserKey, new ChangeUserPasswordModel
+        Attempt<PasswordChangedModel, UserOperationStatus> changed;
+        try
         {
-            UserKey = user.Key,
-            NewPassword = password,
-        });
+            changed = await userService.ChangePasswordAsync(Constants.Security.SuperUserKey, new ChangeUserPasswordModel
+            {
+                UserKey = user.Key,
+                NewPassword = password,
+            });
+        }
+        catch
+        {
+            // Database busy: without a password the account is useless, and the next attempt would leave it as it is.
+            await userService.DeleteAsync(Constants.Security.SuperUserKey, user.Key);
+            throw;
+        }
         if (!changed.Success)
         {
             // e.g. too short for Umbraco's password rules; the message never contains the password.

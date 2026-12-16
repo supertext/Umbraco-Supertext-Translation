@@ -21,8 +21,8 @@
     <AddRazorSupportForMvc>false</AddRazorSupportForMvc>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.8.2, 19.0.0)" />
-    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.8.2, 19.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.8.2, 20.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.8.2, 20.0.0)" />
     <!-- The Supertext SDK from NuGet (https://www.nuget.org/packages/Supertext.Sdk), namespaces Supertext.Sdk, .V1 and .Files. -->
     <PackageReference Include="Supertext.Sdk" Version="0.8.3" />
   </ItemGroup>
