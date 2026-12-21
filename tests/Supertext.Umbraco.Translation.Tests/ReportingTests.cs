@@ -50,7 +50,7 @@ public class ReportingTests
         Assert.Equal(ReportEvents.Installed, result.Event);
         Assert.True(result.Sent);
         var report = Assert.Single(http.Reports);
-        Assert.Equal("Umbraco-Supertext-Translation", report["plugin"]!["name"]!.GetValue<string>());
+        Assert.Equal("umbraco-supertext-translation", report["plugin"]!["name"]!.GetValue<string>());
         Assert.Equal("1.2.3", report["plugin"]!["version"]!.GetValue<string>());
         Assert.Equal("Umbraco", report["system"]!["name"]!.GetValue<string>());
         Assert.Equal("17.7.1", report["system"]!["version"]!.GetValue<string>());
@@ -155,7 +155,7 @@ public class ReportingTests
         Assert.Equal(200, ok.Status);
         Assert.Equal("application/json", ok.Headers["Content-Type"]);
         Assert.Equal("no-store", ok.Headers["Cache-Control"]);
-        Assert.Equal("""{"ok":true,"plugin":"Umbraco-Supertext-Translation","challenge":"abcdefghijklmnop_1234"}""", ok.Body);
+        Assert.Equal("""{"ok":true,"plugin":"umbraco-supertext-translation","challenge":"abcdefghijklmnop_1234"}""", ok.Body);
         Assert.Equal(400, on.Ping("<script>").Status);
         Assert.Equal(400, on.Ping(null).Status);
 

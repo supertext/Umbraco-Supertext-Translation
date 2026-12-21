@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `umbraco-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Umbraco-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: support for Umbraco 19 (on .NET 11). The package is the same for Umbraco 17 LTS, 18 and 19; CI now translates and publishes through the backoffice on 17.9.0, 18.4.0 and 19.0.0.
 - Changed: the demo runs Umbraco 18.4.0 (was 18.3.3). It moves to Umbraco 19 when its starter kit (Clean) has a final release for it.
 

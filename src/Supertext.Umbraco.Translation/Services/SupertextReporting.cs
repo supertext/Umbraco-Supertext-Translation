@@ -60,8 +60,8 @@ public sealed class SupertextReporting(
     InstallationInfo installation,
     ILogger<SupertextReporting> logger)
 {
-    /// <summary>The GitHub repository name (the center reads the latest release from it).</summary>
-    public const string PluginName = "Umbraco-Supertext-Translation";
+    /// <summary>The plugin's slug, sent as <c>plugin.name</c> and in the ping answer: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md; the center reads the latest release from it).</summary>
+    public const string PluginName = "umbraco-supertext-translation";
 
     /// <summary>Path of the public ping route below the site URL.</summary>
     public const string PingPath = "umbraco/supertext/ping";
