@@ -25,6 +25,10 @@
     <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.9.0, 20.0.0)" />
     <!-- The Supertext SDK from NuGet (https://www.nuget.org/packages/Supertext.Sdk), namespaces Supertext.Sdk, .V1 and .Files. -->
     <PackageReference Include="Supertext.Sdk" Version="0.8.3" />
+    <!-- Security floors for packages Umbraco 17.9 brings in (CVE-2026-136581, CVE-2026-133289, CVE-2026-128145: fixed in 10.0.16).
+         Newer Umbraco lines bring newer versions; drop these once the lowest supported Umbraco references fixed ones. -->
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <!-- Supertext Plugin Health, bundled (namespace Supertext.Umbraco.Translation.PluginHealth): see lib/supertext-plugin-health/README.md -->

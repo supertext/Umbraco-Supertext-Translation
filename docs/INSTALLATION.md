@@ -2,13 +2,13 @@
 
 For administrators setting up the package on an Umbraco site.
 
-> **Just want to try it?** `demo/` contains a ready-to-run container with Umbraco 18, the Clean starter kit in English, German, French and Italian (Switzerland), and this package. It also runs the public Supertext demo. See the *Demo* section of the [developer guide](DEVELOPER.md#demo-railway).
+> **Just want to try it?** `demo/` contains a ready-to-run container with Umbraco 19, the Clean starter kit in English, German, French and Italian (Switzerland), and this package. It also runs the public Supertext demo. See the *Demo* section of the [developer guide](DEVELOPER.md#demo-railway).
 
 ## Requirements
 
 | | |
 | --- | --- |
-| Umbraco | 17 LTS (17.8.2 or later), 18 and 19 (tested with 17.9, 18.4 and 19.0) |
+| Umbraco | 17 LTS (17.9.0 or later), 18 and 19 (tested with 17.9, 18.4 and 19.0) |
 | .NET | 10 (Umbraco 17 and 18) or 11 (Umbraco 19) |
 | Languages | At least two languages, and document types that **vary by culture** |
 | Supertext | An account with an API key — see [Set the API key](#2-set-the-api-key) |

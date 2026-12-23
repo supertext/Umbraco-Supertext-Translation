@@ -9,12 +9,12 @@
     -->
     <UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
     <!--
-      The demo runs the latest Umbraco (18) with Clean 8. CI also builds and runs it on Umbraco 17 LTS
-      (-p:UmbracoVersion=17.9.0 -p:CleanVersion=7.0.8) and 19 (19.0.0 with Clean 19.0.0-rc04, on .NET 11; the demo
-      moves to 19 when Clean 19 is final): see docs/DEVELOPER.md -> Tests.
+      The demo runs the latest Umbraco (19, on .NET 11) with Clean 19. CI also builds and runs it on Umbraco 17 LTS
+      (-p:UmbracoVersion=17.9.0 -p:CleanVersion=7.0.8) and 18 (-p:UmbracoVersion=18.4.0 -p:CleanVersion=8.0.2):
+      see docs/DEVELOPER.md -> Tests.
     -->
-    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">18.4.0</UmbracoVersion>
-    <CleanVersion Condition="'$(CleanVersion)' == ''">8.0.2</CleanVersion>
+    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">19.0.0</UmbracoVersion>
+    <CleanVersion Condition="'$(CleanVersion)' == ''">19.0.0</CleanVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Clean" Version="$(CleanVersion)" />

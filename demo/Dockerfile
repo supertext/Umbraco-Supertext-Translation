@@ -1,16 +1,16 @@
-# Supertext Umbraco demo: Umbraco 18 + Clean 8 starter kit (EN, DE-CH, FR-CH, IT-CH) + this package.
+# Supertext Umbraco demo: Umbraco 19 + Clean 19 starter kit (EN, DE-CH, FR-CH, IT-CH) + this package.
 # Build context is the repository root:
 #   docker build -f demo/Dockerfile -t supertext-umbraco-demo .
 # State (SQLite database, media) lives in /data (mount a volume). See docs/DEVELOPER.md -> Demo.
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS build
 WORKDIR /src
 COPY lib/ lib/
 COPY src/ src/
 COPY demo/SupertextDemo/ demo/SupertextDemo/
 RUN dotnet publish demo/SupertextDemo/SupertextDemo.csproj -c Release -o /app -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:7307feb1b08419ff3d001b9f0280fbc090f5ec31f8de3caddac5b460e9e284a9
 WORKDIR /app
 COPY --from=build /app .
 COPY demo/entrypoint.sh /usr/local/bin/umbraco-entrypoint

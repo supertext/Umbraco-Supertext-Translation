@@ -4,7 +4,9 @@
 
 - Changed: version reports and the ping answer name the plugin by its slug, `umbraco-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Umbraco-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: support for Umbraco 19 (on .NET 11). The package is the same for Umbraco 17 LTS, 18 and 19; CI now translates and publishes through the backoffice on 17.9.0, 18.4.0 and 19.0.0.
-- Changed: the demo runs Umbraco 18.4.0 (was 18.3.3). It moves to Umbraco 19 when its starter kit (Clean) has a final release for it.
+- Changed: the demo runs Umbraco 19.0.0 with the Clean 19.0.0 starter kit on .NET 11 (was Umbraco 18.4.0 with Clean 8.0.2 on .NET 10). CI tests Umbraco 19 with the final Clean 19.0.0 (was 19.0.0-rc04).
+- Changed: the package requires at least Microsoft.Extensions.Identity.Core and Microsoft.Bcl.Cryptography 10.0.16: the versions Umbraco 17.9 brings in have known vulnerabilities (CVE-2026-136581, CVE-2026-133289, CVE-2026-128145).
+- Changed: the minimum Umbraco 17 version is now 17.9.0 (was 17.8.2).
 
 ## 1.2.0 — 2026-12-09
 

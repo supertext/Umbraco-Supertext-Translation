@@ -18,7 +18,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          # .NET 11 for the demo (Umbraco 19)
+          dotnet-version: |
+            10.0.x
+            11.0.x
       - name: Build package and demo
         run: |
           dotnet build src/Supertext.Umbraco.Translation/Supertext.Umbraco.Translation.csproj -c Release
@@ -48,9 +51,8 @@ jobs:
             clean: '7.0.8'
           - umbraco: '18.4.0'
             clean: '8.0.2'
-          # Clean for Umbraco 19 is still a release candidate (December 2026)
           - umbraco: '19.0.0'
-            clean: '19.0.0-rc04'
+            clean: '19.0.0'
     env:
       UMBRACO_VERSION: ${{ matrix.umbraco }}
       CLEAN_VERSION: ${{ matrix.clean }}
