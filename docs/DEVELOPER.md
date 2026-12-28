@@ -293,6 +293,8 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests: minor and patc
 
 Major updates of the `Umbraco.Cms*` packages are ignored: the module references Umbraco as a version range covering the supported majors, and Dependabot would raise its lower bound (dropping the older Umbraco) one package at a time. To support a new Umbraco major, widen the range in `Supertext.Umbraco.Translation.csproj` and add it to the CI runtime matrix.
 
+Major updates of `Microsoft.Extensions.Identity.Core` and `Microsoft.Bcl.Cryptography` are ignored too: both are only security floors for the versions Umbraco 17 brings in, so they stay on the .NET 10 line (`net10.0`). Raising them to 11 would put .NET 11 packages into every supported Umbraco site. Patches on 10.0.x still arrive as pull requests; drop the references once the oldest supported Umbraco has fixed versions itself.
+
 ## Releasing
 
 Releases are published by `.github/workflows/release.yml` when the version is officially bumped; nobody tags or creates releases by hand.
